@@ -20,5 +20,8 @@ node_modules/
 .vscode/
 .idea/
 
-# Claude Code per-machine settings
-.claude/settings.local.json
+# Claude Code (entire dir — personal config)
+.claude/
+
+# Env templates (kept local only)
+.env.example
