@@ -9,7 +9,8 @@
       "WebFetch(domain:4in-tech.com)",
       "mcp__Claude_in_Chrome__tabs_context_mcp",
       "Bash(mv /Users/mercyshao/4intech-site/src/pages/blog/index.astro /Users/mercyshao/4intech-site/src/pages/blog/\\\\[...page\\\\].astro && echo \"renamed\")",
-      "Bash(npm run *)"
+      "Bash(npm run *)",
+      "mcp__Claude_Preview__preview_start"
     ]
   }
 }

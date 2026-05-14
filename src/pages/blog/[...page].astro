@@ -1,5 +1,4 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths({ paginate }: { paginate: Function }) {
@@ -17,107 +16,207 @@ function formatDateEn(date: Date) {
 function formatDateZh(date: Date) {
   return `${date.getFullYear()}年${date.getMonth()+1}月${date.getDate()}日`;
 }
-
-const pageTitle = page.currentPage === 1
-  ? 'Blog — 4inTech'
-  : `Blog — Page ${page.currentPage} — 4inTech`;
 ---
 
-<BaseLayout
-  title={pageTitle}
-  description="Insights and methodology from 4inTech on enterprise AI transformation."
-  activeNav="blog"
->
-  <Fragment slot="head">
-    <style>
-      .wrap { max-width: 760px; margin: 0 auto; padding: 0 clamp(1.5rem,5vw,2.5rem); }
-      .blog-header { padding: 7rem 0 3rem; border-bottom: 1px solid var(--border); }
-      .blog-header-eyebrow { font-size: .67rem; font-weight: 500; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
-      .blog-header h1 { font-family: var(--serif); font-size: clamp(2.5rem,5vw,4rem); font-weight: 300; color: var(--text); line-height: 1.05; }
-      .post-list { padding: 0; }
-      .post-card { border-bottom: 1px solid var(--border); }
-      .post-card-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 2rem 0; text-decoration: none; color: inherit; transition: opacity .2s; }
-      .post-card-inner:hover { opacity: .7; }
-      .post-card-text { flex: 1; min-width: 0; }
-      .post-meta { display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; }
-      .post-tag { font-size: .67rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-      .post-dot { color: var(--dim); font-size: .75rem; }
-      .post-date { font-size: .75rem; color: var(--dim); }
-      .post-title { font-family: var(--serif); font-size: clamp(1.25rem,2.5vw,1.65rem); font-weight: 400; color: var(--text); line-height: 1.25; margin-bottom: .625rem; }
-      .post-summary { font-size: .85rem; font-weight: 300; color: var(--muted); line-height: 1.75; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Blog — 4inTech</title>
+  <meta name="description" content="Insights and methodology from 4inTech on enterprise AI transformation."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style is:global>
+    :root{
+      --serif:'Cormorant Garamond',Georgia,serif;
+      --sans:'Inter',-apple-system,sans-serif;
+      --text:#111;
+      --muted:#777;
+      --dim:#aaa;
+      --border:#e0e4e8;
+      --border2:#cdd2d7;
+      --bg:#fff;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--sans);background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.7}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,5vw,5rem);background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+    .nav-logo{font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--text)}
+    .nav-r{display:flex;align-items:center;gap:2rem}
+    .nav-links{display:flex;gap:1.75rem;list-style:none}
+    .nav-links a{font-size:.7rem;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+    .nav-links a:hover,.nav-active{color:var(--text)!important}
+    .nav-active{border-bottom:1px solid var(--text);padding-bottom:1px}
+    .lt{display:flex;border:1px solid var(--border2);overflow:hidden}
+    .lb{font-family:var(--sans);font-size:.67rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;padding:4px 11px;border:none;cursor:pointer;background:transparent;color:var(--muted);transition:all .15s}
+    .lb.on{background:var(--text);color:#fff}
+    .lb+.lb{border-left:1px solid var(--border2)}
+    .hbg{display:none;flex-direction:column;gap:4px;background:none;border:none;cursor:pointer;padding:4px}
+    .hbg span{display:block;width:20px;height:1px;background:var(--muted)}
+    .mm{display:none;position:fixed;top:56px;left:0;right:0;background:rgba(255,255,255,.97);border-bottom:1px solid var(--border);padding:1.5rem clamp(1.5rem,5vw,5rem) 2rem;z-index:99}
+    .mm.open{display:block}
+    .mm a{display:block;padding:.75rem 0;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--border)}
+    .ml{display:flex;margin-top:1.25rem;border:1px solid var(--border2);width:fit-content}
+    .mlb{font-family:var(--sans);font-size:.67rem;font-weight:500;letter-spacing:.07em;padding:5px 14px;border:none;cursor:pointer;background:transparent;color:var(--muted);text-transform:uppercase}
+    .mlb+.mlb{border-left:1px solid var(--border2)}
+    .mlb.on{background:var(--text);color:#fff}
+    .wrap{max-width:760px;margin:0 auto;padding:0 clamp(1.5rem,5vw,2.5rem)}
+    @media(max-width:768px){.nav-links{display:none}.hbg{display:flex}}
 
-      /* ─── PAGINATION ─── */
-      .pagination { display: flex; align-items: center; justify-content: space-between; padding: 2.5rem 0 4rem; gap: 1rem; }
-      .pagination-info { font-size: .75rem; color: var(--dim); }
-      .pagination-links { display: flex; align-items: center; gap: .75rem; }
-      .pagination-btn { display: inline-flex; align-items: center; gap: .35rem; font-size: .72rem; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--text); text-decoration: none; padding: .55rem 1.1rem; border: 1px solid var(--border2); border-radius: 100px; transition: all .2s; }
-      .pagination-btn:hover { background: var(--text); color: #fff; border-color: var(--text); }
-      .pagination-btn.disabled { opacity: .3; pointer-events: none; }
+    /* ── BLOG LIST ── */
+    .blog-header{padding:7rem 0 3rem;border-bottom:1px solid var(--border)}
+    .blog-header-eyebrow{font-size:.67rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+    .blog-header h1{font-family:var(--serif);font-size:clamp(2.5rem,5vw,4rem);font-weight:300;color:var(--text);line-height:1.05}
+    .post-list{padding:0}
+    .post-card{border-bottom:1px solid var(--border)}
+    .post-card-inner{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:2rem 0;text-decoration:none;color:inherit;transition:opacity .2s}
+    .post-card-inner:hover{opacity:.7}
+    .post-card-text{flex:1;min-width:0}
+    .post-meta{display:flex;align-items:center;gap:.5rem;margin-bottom:.75rem}
+    .post-tag{font-size:.67rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .post-dot{color:var(--dim);font-size:.75rem}
+    .post-date{font-size:.75rem;color:var(--dim)}
+    .post-title{font-family:var(--serif);font-size:clamp(1.25rem,2.5vw,1.65rem);font-weight:400;color:var(--text);line-height:1.25;margin-bottom:.625rem}
+    .post-summary{font-size:.85rem;font-weight:300;color:var(--muted);line-height:1.75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .blog-footer{padding:3rem 0;text-align:center}
+    .blog-footer p{font-size:.8rem;color:var(--dim)}
 
-      footer { background: #111; padding: .875rem clamp(1.5rem,5vw,5rem); text-align: center; }
-      footer span { font-size: .75rem; color: rgba(255,255,255,.35); }
-      @media(max-width: 480px) {
-        .post-card-inner { gap: 1rem; }
-        .pagination { flex-direction: column; align-items: flex-start; }
-      }
-    </style>
-  </Fragment>
+    /* ── PAGINATION ── */
+    .pagination{display:flex;align-items:center;justify-content:space-between;padding:2.5rem 0 4rem;gap:1rem}
+    .pagination-info{font-size:.75rem;color:var(--dim)}
+    .pagination-links{display:flex;align-items:center;gap:.75rem}
+    .pagination-btn{display:inline-flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--text);text-decoration:none;padding:.55rem 1.1rem;border:1px solid var(--border2);border-radius:100px;transition:all .2s}
+    .pagination-btn:hover{background:var(--text);color:#fff;border-color:var(--text)}
+    .pagination-btn.disabled{opacity:.3;pointer-events:none;cursor:default}
 
-  <div class="wrap">
-    <header class="blog-header">
-      <p class="blog-header-eyebrow" data-en>Insights &amp; Methodology</p>
-      <p class="blog-header-eyebrow" data-zh>洞察與方法論</p>
-      <h1 data-en>Blog</h1>
-      <h1 data-zh>文章</h1>
-    </header>
-
-    <main class="post-list">
-      {page.data.map(post => (
-        <article class="post-card">
-          <a href={`/blog/${post.slug}`} class="post-card-inner">
-            <div class="post-card-text">
-              <div class="post-meta">
-                <span class="post-tag" data-en>{post.data.tag}</span>
-                <span class="post-tag" data-zh>{post.data.tagZh || post.data.tag}</span>
-                <span class="post-dot">·</span>
-                <span class="post-date" data-en>{formatDateEn(post.data.date)}</span>
-                <span class="post-date" data-zh>{formatDateZh(post.data.date)}</span>
-              </div>
-              <h2 class="post-title" data-en>{post.data.title}</h2>
-              {post.data.titleZh && <h2 class="post-title" data-zh>{post.data.titleZh}</h2>}
-              <p class="post-summary" data-en>{post.data.description}</p>
-              {post.data.descriptionZh && <p class="post-summary" data-zh>{post.data.descriptionZh}</p>}
-            </div>
-          </a>
-        </article>
-      ))}
-    </main>
-
-    <nav class="pagination" aria-label="pagination">
-      <span class="pagination-info" data-en>Page {page.currentPage} of {page.lastPage}</span>
-      <span class="pagination-info" data-zh>第 {page.currentPage} 頁，共 {page.lastPage} 頁</span>
-      <div class="pagination-links">
-        {page.url.prev
-          ? <a href={page.url.prev} class="pagination-btn" data-en>← Prev</a>
-          : <span class="pagination-btn disabled" data-en>← Prev</span>
-        }
-        {page.url.prev
-          ? <a href={page.url.prev} class="pagination-btn" data-zh>← 上一頁</a>
-          : <span class="pagination-btn disabled" data-zh>← 上一頁</span>
-        }
-        {page.url.next
-          ? <a href={page.url.next} class="pagination-btn" data-en>Next →</a>
-          : <span class="pagination-btn disabled" data-en>Next →</span>
-        }
-        {page.url.next
-          ? <a href={page.url.next} class="pagination-btn" data-zh>下一頁 →</a>
-          : <span class="pagination-btn disabled" data-zh>下一頁 →</span>
-        }
-      </div>
-    </nav>
+    footer{background:#111;padding:.875rem clamp(1.5rem,5vw,5rem);text-align:center}
+    footer span{font-size:.75rem;color:rgba(255,255,255,.35)}
+    @media(max-width:480px){
+      .post-card-inner{gap:1rem}
+      .pagination{flex-direction:column;align-items:flex-start}
+    }
+    /* lang rules last so they win the cascade */
+    [data-zh]{display:none}
+    body.zh [data-en]{display:none}
+    body.zh [data-zh]{display:block}
+    body.zh span[data-zh]{display:inline}
+    body.zh span[data-en]{display:none}
+    body.zh a[data-zh]{display:block}
+    body.zh a[data-en]{display:none}
+    body.zh h1[data-zh],body.zh h2[data-zh],body.zh h3[data-zh]{display:block}
+    body.zh h1[data-en],body.zh h2[data-en],body.zh h3[data-en]{display:none}
+    body.zh p[data-zh]{display:block}
+    body.zh p[data-en]{display:none}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">4inTech</a>
+  <div class="nav-r">
+    <ul class="nav-links">
+      <li><a href="/#about" data-en>About</a><a href="/#about" data-zh>關於我們</a></li>
+      <li><a href="/#services" data-en>Services</a><a href="/#services" data-zh>服務</a></li>
+      <li><a href="/blog" data-en class="nav-active">Blog</a><a href="/blog" data-zh class="nav-active">文章</a></li>
+      <li><a href="/#trusted" data-en>Track Record</a><a href="/#trusted" data-zh>合作案例</a></li>
+      <li><a href="/#contact" data-en>Contact</a><a href="/#contact" data-zh>聯絡</a></li>
+    </ul>
+    <div class="lt">
+      <button class="lb on" onclick="setLang('en')">EN</button>
+      <button class="lb" onclick="setLang('zh')">中文</button>
+    </div>
+    <button class="hbg" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
+</nav>
+<div class="mm" id="mm">
+  <a href="/#about" onclick="closeMenu()" data-en>About</a>
+  <a href="/#about" onclick="closeMenu()" data-zh>關於我們</a>
+  <a href="/#services" onclick="closeMenu()" data-en>Services</a>
+  <a href="/#services" onclick="closeMenu()" data-zh>服務</a>
+  <a href="/blog" onclick="closeMenu()" data-en>Blog</a>
+  <a href="/blog" onclick="closeMenu()" data-zh>文章</a>
+  <a href="/#trusted" onclick="closeMenu()" data-en>Track Record</a>
+  <a href="/#trusted" onclick="closeMenu()" data-zh>合作案例</a>
+  <a href="/#contact" onclick="closeMenu()" data-en>Contact</a>
+  <a href="/#contact" onclick="closeMenu()" data-zh>聯絡</a>
+  <div class="ml">
+    <button class="mlb on" onclick="setLang('en')">EN</button>
+    <button class="mlb" onclick="setLang('zh')">中文</button>
+  </div>
+</div>
 
-  <footer>
-    <span>© 2026 4inTech. All rights reserved.</span>
-  </footer>
-</BaseLayout>
+<div class="wrap">
+  <header class="blog-header">
+    <p class="blog-header-eyebrow" data-en>Insights &amp; Methodology</p>
+    <p class="blog-header-eyebrow" data-zh>洞察與方法論</p>
+    <h1 data-en>Blog</h1>
+    <h1 data-zh>Blog</h1>
+  </header>
+
+  <main class="post-list">
+    {page.data.map(post => (
+      <article class="post-card">
+        <a href={`/blog/${post.slug}`} class="post-card-inner">
+          <div class="post-card-text">
+            <div class="post-meta">
+              <span class="post-tag" data-en>{post.data.tag}</span>
+              <span class="post-tag" data-zh>{post.data.tagZh || post.data.tag}</span>
+              <span class="post-dot">·</span>
+              <span class="post-date" data-en>{formatDateEn(post.data.date)}</span>
+              <span class="post-date" data-zh>{formatDateZh(post.data.date)}</span>
+            </div>
+            <h2 class="post-title" data-en>{post.data.title}</h2>
+            {post.data.titleZh && <h2 class="post-title" data-zh>{post.data.titleZh}</h2>}
+            {post.data.descriptionZh
+              ? <><p class="post-summary" data-en>{post.data.description}</p><p class="post-summary" data-zh>{post.data.descriptionZh}</p></>
+              : <p class="post-summary">{post.data.description}</p>
+            }
+          </div>
+        </a>
+      </article>
+    ))}
+  </main>
+
+  <div class="pagination">
+    <span class="pagination-info" data-en>Page {page.currentPage} of {page.lastPage}</span>
+    <span class="pagination-info" data-zh>第 {page.currentPage} 頁，共 {page.lastPage} 頁</span>
+    <div class="pagination-links">
+      {page.url.prev
+        ? <a href={page.url.prev} class="pagination-btn" data-en>← Prev</a>
+        : <span class="pagination-btn disabled" data-en>← Prev</span>
+      }
+      {page.url.prev
+        ? <a href={page.url.prev} class="pagination-btn" data-zh>← 上一頁</a>
+        : <span class="pagination-btn disabled" data-zh>← 上一頁</span>
+      }
+      {page.url.next
+        ? <a href={page.url.next} class="pagination-btn" data-en>Next →</a>
+        : <span class="pagination-btn disabled" data-en>Next →</span>
+      }
+      {page.url.next
+        ? <a href={page.url.next} class="pagination-btn" data-zh>下一頁 →</a>
+        : <span class="pagination-btn disabled" data-zh>下一頁 →</span>
+      }
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>© 2026 4inTech. All rights reserved.</span>
+</footer>
+
+<script is:inline>
+function setLang(l) {
+  document.body.classList.toggle('zh', l === 'zh');
+  document.querySelectorAll('.lb').forEach((b, i) => b.classList.toggle('on', (i===0&&l==='en')||(i===1&&l==='zh')));
+  document.querySelectorAll('.mlb').forEach((b, i) => b.classList.toggle('on', (i===0&&l==='en')||(i===1&&l==='zh')));
+  localStorage.setItem('4intech-lang', l);
+}
+const sl = localStorage.getItem('4intech-lang');
+if (sl === 'zh') setLang('zh');
+function toggleMenu() { document.getElementById('mm').classList.toggle('open'); }
+function closeMenu() { document.getElementById('mm').classList.remove('open'); }
+</script>
+</body>
+</html>

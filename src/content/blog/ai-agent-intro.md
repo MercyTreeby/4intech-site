@@ -1,7 +1,15 @@
-# 認識 AI Agent：像智慧助理一樣的人工智慧夥伴
+---
+title: "Understanding AI Agents: Your Intelligent Digital Partner"
+titleZh: "認識 AI Agent：像智慧助理一樣的人工智慧夥伴"
+description: "AI Agents go beyond chatbots — they perceive, think, and act autonomously to help enterprises automate workflows, integrate knowledge, and make smarter decisions."
+descriptionZh: "AI Agent 不只是聊天機器人——它能感知、思考並主動採取行動，協助企業自動化流程、整合知識、做出更聰明的決策。"
+date: 2025-06-04
+tag: "AI Agent"
+tagZh: "AI Agent"
+readTime: "5 min read"
+---
 
-[](./ChatGPT%20Image%20May%2014%2C%202026%2C%2002_35_12%20PM.png)
-
+![認識 AI Agent](/images/ai-agent-hero.png)
 
 *4intech 2025 年 6 月 4 日*
 
@@ -15,7 +23,7 @@ AI Agent 是一種能夠感知、思考並採取行動的智慧系統。它們�
 
 有些 AI Agent 還會結合語言模型（像 ChatGPT）、工具操作能力（像 Google 搜尋、寫程式），以及與其他 AI 合作的能力，變得越來越像「智慧型數位工作者」[1][13][15]。
 
-![圖 1：代理互聯網生態系的分層架構](代理互聯網生態系的分層架構.png)
+![圖 1：代理互聯網生態系的分層架構](/images/ai-agent-arch.png)
 
 圖 1：代理互聯網生態系的分層架構 [1]。
 
