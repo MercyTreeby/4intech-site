@@ -9,7 +9,7 @@ tagZh: "AI Agent"
 readTime: "5 min read"
 ---
 
-![認識 AI Agent](/images/ai-agent-hero.png)
+![認識 AI Agent](/images/ai-agent-hero.webp)
 
 *4intech 2025 年 6 月 4 日*
 

@@ -8,7 +8,7 @@ tag: "RAG"
 tagZh: "RAG"
 readTime: "7 min read"
 ---
-![GraphRAG Imagine](/images/GraphRAG-knowledge.png)
+![GraphRAG Imagine](/images/GraphRAG-knowledge.webp)
 
 大型語言模型 (LLM) 的崛起，為自然語言處理領域帶來了革命性的進展。然而，即使 LLM 再強大，也難以擺脫「知識孤島」的困境：它們的知識僅限於訓練數據，無法獲取最新的資訊，也難以理解複雜的知識體系。為解決這個問題，檢索增强生成 (RAG) 技術應運而生，它允許 LLM 從外部知識庫中檢索相關信息，從而更准确地回答問題或生成文本。
 

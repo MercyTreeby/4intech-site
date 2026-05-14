@@ -8,7 +8,7 @@ tag: "RAG"
 tagZh: "RAG"
 readTime: "6 min read"
 ---
-![LazyGraphRAG](/images/lazy_graph_rag_hero.png)
+![LazyGraphRAG](/images/lazy_graph_rag_hero.webp)
 
 Retrieval-Augmented Generation (RAG) 是一種結合資訊檢索和文本生成的 AI 技術，它能夠從大量文本數據中檢索相關資訊，並生成更準確、更全面的答案。而 GraphRAG 則是 RAG 的一種新方法，利用圖譜結構來組織和理解文本數據，從而提高檢索效率和答案品質。
 

@@ -9,7 +9,7 @@ tagZh: "Text to SQL"
 readTime: "6 min read"
 ---
 
-![Text-to-SQL](/images/text2sql-hero.gif)
+![Text-to-SQL](/images/text2sql-hero.webp)
 
 聽朋友說，不久前，某大型集團的 CEO 在一場代理合約談判中失利了。儘管他的團隊準備充足，但在談判桌上，卻缺少了最關鍵的數據支持。最後合約被一間小型新創公司搶走，主要原因是對手能夠靈活運用數據，提出了更具說服力的市場洞察，而這位集團 CEO 卻無法即時取得支持談判的關鍵數據。
 

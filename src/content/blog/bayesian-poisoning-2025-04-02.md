@@ -8,7 +8,7 @@ tag: "AI Security"
 tagZh: "AI 安全"
 readTime: "6 min read"
 ---
-![認識 AI Agent](/images/brats-hero.png)
+![認識 AI Agent](/images/brats-hero.webp)
 *4intech 2025 年 4 月 2 日*
 
 你知道嗎？就像學生在學校從老師和書本中學習一樣，電腦也可以學習！這種學習發生在電腦查看大量信息（我們稱之為「數據」）時。越多數據，電腦的學習效果就越好。例如，電腦可以通過這些數據來辨別你拍的照片中的臉，或者推薦一些你可能喜歡的視頻。
