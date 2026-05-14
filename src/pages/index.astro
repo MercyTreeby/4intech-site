@@ -1,0 +1,218 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="4inTech — AI Transformation for Enterprises"
+  description="4inTech specializes in AI transformation and data-driven enablement for listed companies, multinational enterprises, and large organizations."
+  ogTitle="4inTech — AI Transformation for Enterprises"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Organization","name":"4inTech","alternateName":"思進科技","url":"https://www.4in-tech.com","email":"basil.realmo@4in-tech.com","description":"AI transformation and data-driven enablement for enterprises"}
+    </script>
+    <style>
+      /* ─── HERO ─── */
+      #hero { min-height: 100vh; padding-top: 56px; position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+      .hero-bg { position: absolute; inset: 0; background: linear-gradient(130deg,#bdd8ed 0%,#cce0f0 10%,#dce8f2 25%,#e8e0f0 45%,#f0d0e4 65%,#f0c4d8 85%,#ecc0d4 100%); z-index: 0; }
+      .hero-l { position: relative; z-index: 1; padding: 8vh clamp(1.5rem,5vw,5rem) 8vh clamp(1.5rem,5vw,5rem); display: flex; flex-direction: column; justify-content: center; }
+      .hero-ey { font-size: .7rem; font-weight: 400; letter-spacing: .05em; color: #555; margin-bottom: 2.75rem; }
+      h1 { font-family: var(--serif); font-size: clamp(3rem,5.5vw,6rem); font-weight: 300; line-height: 1.02; color: #111; margin-bottom: 3rem; }
+      h1 em { font-style: italic; }
+      .hero-email-row { display: flex; align-items: center; gap: .75rem; }
+      .hero-email-icon { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid #888; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+      .hero-email-icon svg { width: 13px; height: 13px; stroke: #666; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+      .hero-email { font-size: .85rem; color: #444; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(0,0,0,.3); transition: color .2s; }
+      .hero-email:hover { color: #111; }
+      .hero-r { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; padding: 4rem 3rem; min-height: 60vh; }
+      .hero-tri { width: min(400px,90%); height: auto; display: block; }
+
+      /* ─── ABOUT ─── */
+      #about { background: #0d0f12; border-top: 1px solid rgba(255,255,255,.06); }
+
+      /* ─── SERVICES ─── */
+      .svc3-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.75rem; }
+      .svc3-card { display: flex; flex-direction: column; }
+      .svc3-img-wrap { width: 100%; aspect-ratio: 4/3; overflow: hidden; border-radius: 4px; margin-bottom: 1.25rem; background: linear-gradient(135deg,#d0e8f8,#f0d8ec); }
+      .svc3-title { font-family: var(--sans); font-size: .875rem; font-weight: 600; color: #111; margin-bottom: .625rem; letter-spacing: .01em; line-height: 1.4; }
+      .svc3-desc { font-size: .825rem; font-weight: 300; color: #444; line-height: 1.85; }
+
+      /* ─── INSIGHTS ─── */
+      .ins2-list { display: flex; flex-direction: column; gap: 0; }
+      .ins2-item { padding: 2rem 0 2rem 6rem; border-bottom: 1px solid #e8eaec; }
+      .ins2-item:first-child { border-top: 1px solid #e8eaec; }
+      .ins2-title { font-family: var(--serif); font-size: clamp(1.3rem,2.5vw,1.75rem); font-weight: 300; color: #111; line-height: 1.25; margin-bottom: .875rem; }
+      .ins2-body { font-size: .85rem; font-weight: 300; color: #666; line-height: 1.85; max-width: 72ch; }
+      .ins2-btn { display: inline-block; font-family: var(--sans); font-size: .72rem; font-weight: 500; letter-spacing: .1em; color: #fff; background: #111; padding: .6rem 1.4rem; text-decoration: none; transition: background .2s; border-radius: 100px; }
+      .ins2-btn:hover { background: #333; }
+
+      /* ─── FOOTER ─── */
+      footer { background: #111; padding: .875rem clamp(1.5rem,5vw,5rem); text-align: center; }
+      footer span { font-size: .75rem; color: rgba(255,255,255,.35); }
+
+      /* ─── RWD ─── */
+      @media(max-width: 960px) {
+        #hero { grid-template-columns: 1fr; min-height: auto; }
+        .hero-r { display: none; }
+        .svc3-grid { grid-template-columns: 1fr; }
+        .ins2-item { padding-left: 1.5rem; }
+      }
+      @media(max-width: 480px) {
+        .sp { padding: 4rem 0; }
+        h1 { font-size: 3rem; }
+      }
+    </style>
+  </Fragment>
+
+  <!-- ════ HERO ════ -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-l">
+      <p class="hero-ey">思進科技 &nbsp; 4INTECH</p>
+      <h1>AI Transformation<br>for Enterprises</h1>
+      <div class="hero-email-row">
+        <div class="hero-email-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </div>
+        <a href="mailto:basil.realmo@4in-tech.com" class="hero-email">basil.realmo@4in-tech.com</a>
+      </div>
+    </div>
+    <div class="hero-r">
+      <!-- Decorative triangle placeholder -->
+      <svg class="hero-tri" viewBox="0 0 460 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="230,40 420,400 40,400" fill="none" stroke="rgba(80,60,160,0.18)" stroke-width="1.5"/>
+        <polygon points="230,90 380,380 80,380" fill="none" stroke="rgba(80,60,160,0.12)" stroke-width="1"/>
+        <polygon points="230,140 340,360 120,360" fill="none" stroke="rgba(80,60,160,0.08)" stroke-width="1"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ════ ABOUT ════ -->
+  <section id="about" style="background:#0d0f12;border-top:1px solid rgba(255,255,255,.06)">
+    <div class="wrap" style="padding-top:5rem;padding-bottom:5rem">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:3.5rem">
+        <h2 style="font-family:var(--serif);font-size:clamp(2rem,4vw,3.25rem);font-weight:300;color:#fff;margin:0" data-en>About Our Service</h2>
+        <h2 style="font-family:var(--serif);font-size:clamp(2rem,4vw,3.25rem);font-weight:300;color:#fff;margin:0" data-zh>About Our Service</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:200px 1fr;gap:4rem;align-items:start">
+        <div class="fi">
+          <div style="width:160px;height:160px;background:linear-gradient(135deg,rgba(100,80,255,.15),rgba(200,100,180,.1));border-radius:4px;display:flex;align-items:center;justify-content:center">
+            <span style="font-family:var(--serif);font-size:2.5rem;font-weight:300;color:rgba(255,255,255,.3)">4T</span>
+          </div>
+        </div>
+        <div class="fi">
+          <p style="font-size:.9rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.9;margin-bottom:1.5rem" data-en>4inTech specializes in AI transformation and data-driven enablement for listed companies, multinational enterprises, and large organizations.</p>
+          <p style="font-size:.9rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.9;margin-bottom:1.5rem" data-zh>4inTech 思進科技專注於大型企業、上市櫃公司與跨國組織的 AI 與數據轉型。</p>
+          <p style="font-size:.9rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.9;margin-bottom:1.5rem" data-en>We help enterprises build scalable and sustainable AI capabilities through AI Strategy, Data Governance, Workflow Design, and AI Agent integration.</p>
+          <p style="font-size:.9rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.9;margin-bottom:1.5rem" data-zh>我們協助企業從 AI Strategy、Data Governance、Workflow Design 到 AI Agent 導入，建立真正可落地、可治理、可持續擴張的 AI 能力。</p>
+          <p style="font-size:.9rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.9" data-en>Our services include AI consulting, enterprise training, hardware integration, and software development, with a strong focus on integrating AI into business operations, decision-making, and organizational workflows.</p>
+          <p style="font-size:.9rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.9" data-zh>思進科技提供人才培育、硬體整合、軟體開發與 AI 顧問服務，並重視 AI 與企業流程、決策系統及組織協作的整合，讓 AI 成為企業競爭力的一部分。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ SERVICES ════ -->
+  <section id="services" style="background:linear-gradient(135deg,#c8dff0 0%,#d4e5f2 20%,#e0e8f4 40%,#ece4f0 65%,#f0d8e8 85%,#eeccd8 100%);padding:5rem 0">
+    <div class="wrap">
+      <div style="margin-bottom:3rem" class="fi">
+        <h2 style="font-family:var(--serif);font-size:clamp(2rem,4vw,3.25rem);font-weight:300;color:#111;margin-bottom:1rem;line-height:1.1" data-en>What We Help Enterprises Solve</h2>
+        <h2 style="font-family:var(--serif);font-size:clamp(2rem,4vw,3.25rem);font-weight:300;color:#111;margin-bottom:1rem;line-height:1.1" data-zh>What We Help Enterprises Solve</h2>
+        <p style="font-size:.875rem;font-weight:300;color:#444;line-height:1.8" data-en>4inTech helps enterprises build AI Transformation Frameworks that connect strategy, execution, and operational adoption.</p>
+        <p style="font-size:.875rem;font-weight:300;color:#444;line-height:1.8" data-zh>4inTech 協助企業建立從策略到執行的 AI Transformation Framework，讓 AI 能真正進入企業營運與決策流程。</p>
+      </div>
+      <div class="svc3-grid fi">
+        <div class="svc3-card">
+          <div class="svc3-img-wrap" style="background:linear-gradient(135deg,#c8dff0,#d0c8f0)"></div>
+          <h3 class="svc3-title" data-en>AI Strategy &amp; Executive Advisory</h3>
+          <h3 class="svc3-title" data-zh>AI Strategy &amp; Executive Advisory</h3>
+          <p class="svc3-desc" data-en>We support executive teams and boards in establishing AI strategy, governance structures, and implementation roadmaps aligned with business objectives and measurable outcomes.</p>
+          <p class="svc3-desc" data-zh>協助董事會與高階主管建立 AI 轉型策略、治理架構與導入藍圖，協助企業從 AI 趨勢走向可執行的商業策略。</p>
+        </div>
+        <div class="svc3-card">
+          <div class="svc3-img-wrap" style="background:linear-gradient(135deg,#d4e5f2,#f0d8ec)"></div>
+          <h3 class="svc3-title" data-en>Enterprise AI Enablement</h3>
+          <h3 class="svc3-title" data-zh>Enterprise AI Enablement</h3>
+          <p class="svc3-desc" data-en>We help organizations build internal AI capabilities through workflow design, department-level adoption, AI training, and cross-functional collaboration.</p>
+          <p class="svc3-desc" data-zh>建立企業內部 AI 能力與協作機制，包含 AI Workflow 設計、部門導入、教育訓練與跨部門 AI 推動。</p>
+        </div>
+        <div class="svc3-card">
+          <div class="svc3-img-wrap" style="background:linear-gradient(135deg,#ece4f0,#eeccd8)"></div>
+          <h3 class="svc3-title" data-en>AI Workflow &amp; Agent Integration</h3>
+          <h3 class="svc3-title" data-zh>AI Workflow &amp; Agent Integration</h3>
+          <p class="svc3-desc" data-en>We integrate enterprise data, AI agents, and automation systems to create scalable AI-driven workflows that improve operational efficiency and decision-making.</p>
+          <p class="svc3-desc" data-zh>整合企業數據、AI Agent 與自動化流程，建立可持續運作的 AI-Driven Workflow，提升組織效率與決策速度。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ INSIGHTS ════ -->
+  <section id="insights" style="background:#fff;padding:5rem 0;border-top:1px solid #e0e4e8">
+    <div class="wrap">
+      <div class="fi" style="margin-bottom:3rem">
+        <h2 style="font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:300;color:#111;margin:0" data-en>Insights &amp; Methodology</h2>
+        <h2 style="font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:300;color:#111;margin:0" data-zh>Insights &amp; Methodology</h2>
+      </div>
+      <div class="ins2-list fi">
+        <div class="ins2-item">
+          <h3 class="ins2-title" data-en>Understanding AI Agents</h3>
+          <h3 class="ins2-title" data-zh>認識 AI Agent：像智慧助理一樣的人工智慧夥伴</h3>
+          <p class="ins2-body" data-en>AI Agents are intelligent systems capable of understanding tasks, using tools, and autonomously executing workflows to improve productivity, knowledge integration, and enterprise operations.</p>
+          <p class="ins2-body" data-zh>AI Agent 是能夠理解任務、調用工具、自主執行流程的人工智慧系統，可協助企業提升效率、整合知識與優化決策流程。</p>
+        </div>
+        <div class="ins2-item">
+          <h3 class="ins2-title" data-en>Understanding MCP (Model Context Protocol)</h3>
+          <h3 class="ins2-title" data-zh>快速理解 MCP（Model Context Protocol）</h3>
+          <p class="ins2-body" data-en>MCP is an emerging standard that enables large language models (LLMs) to securely interact with enterprise systems, APIs, and external resources in real time.</p>
+          <p class="ins2-body" data-zh>MCP 是 AI 與外部工具、資料與系統互動的新標準，讓大型語言模型（LLM）能即時調用企業知識、API 與外部資源，加速 AI 應用落地。</p>
+        </div>
+      </div>
+      <div class="fi" style="margin-top:2.5rem">
+        <a href="/blog" class="ins2-btn">READ MORE</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ TRUSTED ════ -->
+  <section id="trusted" style="background:#0d0f12;padding:5rem 0">
+    <div class="wrap">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center" class="fi">
+        <div>
+          <h2 style="font-family:var(--serif);font-size:clamp(2rem,4vw,3.25rem);font-weight:300;color:#fff;line-height:1.1;margin-bottom:1.5rem">Trusted by Enterprise Leaders</h2>
+          <div style="width:100%;height:1px;background:rgba(255,255,255,.15);margin-bottom:1.75rem"></div>
+          <p style="font-size:.85rem;font-weight:300;color:rgba(255,255,255,.5);line-height:1.9;margin-bottom:1.25rem" data-en>4inTech works closely with listed companies, multinational enterprises, and executive leadership teams to build AI Strategy, Data Governance, and enterprise AI transformation frameworks.</p>
+          <p style="font-size:.85rem;font-weight:300;color:rgba(255,255,255,.5);line-height:1.9;margin-bottom:1.25rem" data-zh>4inTech 長期與上市櫃公司、跨國企業及高階管理團隊合作，協助企業建立 AI Strategy、Data Governance 與 AI Transformation Framework。</p>
+          <p style="font-size:.85rem;font-weight:300;color:rgba(255,255,255,.5);line-height:1.9" data-en>Our experience spans executive advisory, board-level AI training, enterprise workshops, workflow design, data governance, and Agentic AI implementation.</p>
+          <p style="font-size:.85rem;font-weight:300;color:rgba(255,255,255,.5);line-height:1.9" data-zh>我們擁有跨產業 AI 導入與企業顧問經驗，涵蓋董事會培訓、企業 AI Workshop、數據治理、AI Workflow 設計與 Agentic AI 導入。</p>
+        </div>
+        <div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:.5rem">
+            <div style="width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,#1a2a3a,#2a1a3a);border-radius:3px"></div>
+            <div style="width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,#1a3a2a,#2a3a1a);border-radius:3px"></div>
+            <div style="width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,#2a1a2a,#3a2a1a);border-radius:3px"></div>
+          </div>
+          <div style="width:100%;aspect-ratio:16/7;background:linear-gradient(135deg,#1a1a2a,#2a1a1a);border-radius:3px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ WHY + CONTACT ════ -->
+  <section id="contact" style="background:linear-gradient(135deg,#bdd8ed 0%,#cce0f0 10%,#dce8f2 25%,#e8e0f0 45%,#f0d0e4 65%,#f0c4d8 85%,#ecc0d4 100%);padding:5rem 0 4rem">
+    <div style="max-width:1200px;margin:0 auto;padding:0 clamp(1.5rem,5vw,5rem)">
+      <p style="font-size:.875rem;font-weight:300;color:#1a1a1a;line-height:1.95;margin-bottom:1.5rem" data-en>4inTech combines expertise in AI, data, cloud, and enterprise systems with strengths in strategy, governance, and workflow design.</p>
+      <p style="font-size:.875rem;font-weight:300;color:#1a1a1a;line-height:1.95;margin-bottom:1.5rem" data-zh>4inTech 結合 AI、數據、雲端與企業系統的技術能力，並具備企業策略、治理與流程設計經驗。</p>
+      <p style="font-size:.875rem;font-weight:300;color:#1a1a1a;line-height:1.95;margin-bottom:1.5rem" data-en>We help enterprises establish scalable AI Strategy, Data Governance, AI Workflow, and Agent Integration frameworks that create measurable business value.</p>
+      <p style="font-size:.875rem;font-weight:300;color:#1a1a1a;line-height:1.95;margin-bottom:1.5rem" data-zh>我們長期與上市櫃公司、跨國企業及高階管理團隊合作，協助企業建立 AI Strategy、Data Governance、AI Workflow 與 Agent Integration 架構，創造可持續的商業價值。</p>
+      <p style="font-size:.875rem;font-weight:300;color:#1a1a1a;line-height:1.95;margin-bottom:3rem" data-en>By integrating AI into decision-making, operations, and organizational workflows, 4inTech enables organizations to strengthen efficiency, collaboration, and long-term competitive advantage.</p>
+      <p style="font-size:.875rem;font-weight:300;color:#1a1a1a;line-height:1.95;margin-bottom:3rem" data-zh>透過將 AI 融入決策、流程與組織協作，4inTech 協助企業提升營運效率、跨部門協作與長期競爭力。</p>
+      <p style="font-size:.68rem;font-weight:700;letter-spacing:.18em;color:#111;margin-bottom:.4rem">EMAIL</p>
+      <a href="mailto:basil.realmo@4in-tech.com" style="font-size:.82rem;color:#111;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(0,0,0,.4);font-weight:300">basil.realmo@4in-tech.com</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 4inTech. All rights reserved.</span>
+  </footer>
+</BaseLayout>

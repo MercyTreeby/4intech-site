@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Understanding AI Agents — 4inTech Blog</title>
+  <meta name="description" content="AI Agents are intelligent systems capable of understanding tasks, using tools, and autonomously executing workflows."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+
+    :root{
+      --serif:'Cormorant Garamond',Georgia,serif;
+      --sans:'Inter',-apple-system,sans-serif;
+      --text:#111;
+      --muted:#777;
+      --dim:#aaa;
+      --border:#e0e4e8;
+      --border2:#cdd2d7;
+      --bg:#fff;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--sans);background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.7}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,5vw,5rem);background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+    .nav-logo{font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--text)}
+    .nav-r{display:flex;align-items:center;gap:2rem}
+    .nav-links{display:flex;gap:1.75rem;list-style:none}
+    .nav-links a{font-size:.7rem;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+    .nav-links a:hover,.nav-active{color:var(--text)!important}
+    .nav-active{border-bottom:1px solid var(--text);padding-bottom:1px}
+    .lt{display:flex;border:1px solid var(--border2);overflow:hidden}
+    .lb{font-family:var(--sans);font-size:.67rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;padding:4px 11px;border:none;cursor:pointer;background:transparent;color:var(--muted);transition:all .15s}
+    .lb.on{background:var(--text);color:#fff}
+    .lb+.lb{border-left:1px solid var(--border2)}
+    .hbg{display:none;flex-direction:column;gap:4px;background:none;border:none;cursor:pointer;padding:4px}
+    .hbg span{display:block;width:20px;height:1px;background:var(--muted)}
+    .mm{display:none;position:fixed;top:56px;left:0;right:0;background:rgba(255,255,255,.97);border-bottom:1px solid var(--border);padding:1.5rem clamp(1.5rem,5vw,5rem) 2rem;z-index:99}
+    .mm.open{display:block}
+    .mm a{display:block;padding:.75rem 0;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--border)}
+    .ml{display:flex;margin-top:1.25rem;border:1px solid var(--border2);width:fit-content}
+    .mlb{font-family:var(--sans);font-size:.67rem;font-weight:500;letter-spacing:.07em;padding:5px 14px;border:none;cursor:pointer;background:transparent;color:var(--muted);text-transform:uppercase}
+    .mlb+.mlb{border-left:1px solid var(--border2)}
+    .mlb.on{background:var(--text);color:#fff}
+    .wrap{max-width:760px;margin:0 auto;padding:0 clamp(1.5rem,5vw,2.5rem)}
+    [data-zh]{display:none}
+    body.zh [data-en]{display:none}
+    body.zh [data-zh]{display:block}
+    body.zh span[data-zh]{display:inline}
+    body.zh span[data-en]{display:none}
+    body.zh a[data-zh]{display:block}
+    body.zh a[data-en]{display:none}
+    body.zh h1[data-zh],body.zh h2[data-zh],body.zh h3[data-zh]{display:block}
+    body.zh h1[data-en],body.zh h2[data-en],body.zh h3[data-en]{display:none}
+    body.zh p[data-zh]{display:block}
+    body.zh p[data-en]{display:none}
+    @media(max-width:768px){.nav-links{display:none}.hbg{display:flex}}
+
+
+    /* ── ARTICLE ── */
+    .article-wrap{max-width:680px;margin:0 auto;padding:0 clamp(1.5rem,5vw,2.5rem)}
+
+    /* Header */
+    .article-header{padding:6rem 0 2.5rem}
+    .article-back{display:inline-flex;align-items:center;gap:.4rem;font-size:.72rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin-bottom:2rem;transition:color .2s}
+    .article-back:hover{color:var(--text)}
+    .article-tag{font-size:.67rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1.25rem}
+    .article-title{font-family:var(--serif);font-size:clamp(2rem,5vw,3rem);font-weight:400;line-height:1.15;color:var(--text);margin-bottom:1.5rem}
+    .article-meta{display:flex;align-items:center;gap:1rem;padding:1.25rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:2.5rem}
+    .article-author-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#bdd8ed,#f0c4d8);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:600;color:#555;flex-shrink:0}
+    .article-author-info{display:flex;flex-direction:column;gap:.1rem}
+    .article-author-name{font-size:.82rem;font-weight:500;color:var(--text)}
+    .article-date{font-size:.75rem;color:var(--dim)}
+
+    /* Body */
+    .article-body{padding-bottom:4rem}
+    .article-body p{font-size:1.05rem;font-weight:300;color:#222;line-height:1.9;margin-bottom:1.75rem}
+    .article-body h2{font-family:var(--serif);font-size:1.75rem;font-weight:400;color:var(--text);margin:2.5rem 0 1rem;line-height:1.2}
+    .article-body h3{font-family:var(--sans);font-size:1rem;font-weight:500;color:var(--text);margin:2rem 0 .75rem}
+    .article-body ul,.article-body ol{margin:0 0 1.75rem 1.5rem}
+    .article-body li{font-size:1.05rem;font-weight:300;color:#222;line-height:1.85;margin-bottom:.5rem}
+    .article-body blockquote{border-left:3px solid var(--border2);padding:.75rem 0 .75rem 1.5rem;margin:2rem 0;font-family:var(--serif);font-size:1.2rem;font-style:italic;color:var(--muted);line-height:1.7}
+    .article-body strong{font-weight:500;color:var(--text)}
+    .article-body a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+
+    /* Footer */
+    .article-footer{border-top:1px solid var(--border);padding:2rem 0 4rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    .article-footer-tag{font-size:.67rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .article-back-btn{display:inline-flex;align-items:center;gap:.4rem;font-size:.75rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--text);text-decoration:none;padding:.6rem 1.25rem;border:1px solid var(--border2);border-radius:100px;transition:all .2s}
+    .article-back-btn:hover{background:var(--text);color:#fff;border-color:var(--text)}
+
+    footer{background:#111;padding:.875rem clamp(1.5rem,5vw,5rem);text-align:center}
+    footer span{font-size:.75rem;color:rgba(255,255,255,.35)}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">4inTech</a>
+  <div class="nav-r">
+    <ul class="nav-links">
+      <li><a href="/#about" data-en>About</a><a href="/#about" data-zh>關於我們</a></li>
+      <li><a href="/#services" data-en>Services</a><a href="/#services" data-zh>服務</a></li>
+      <li><a href="/blog" data-en class="nav-active">Blog</a><a href="/blog" data-zh class="nav-active">文章</a></li>
+      <li><a href="/#trusted" data-en>Track Record</a><a href="/#trusted" data-zh>合作案例</a></li>
+      <li><a href="/#contact" data-en>Contact</a><a href="/#contact" data-zh>聯絡</a></li>
+    </ul>
+    <div class="lt">
+      <button class="lb on" onclick="setLang('en')">EN</button>
+      <button class="lb" onclick="setLang('zh')">中文</button>
+    </div>
+    <button class="hbg" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mm" id="mm">
+  <a href="/#about" onclick="closeMenu()" data-en>About</a>
+  <a href="/#about" onclick="closeMenu()" data-zh>關於我們</a>
+  <a href="/#services" onclick="closeMenu()" data-en>Services</a>
+  <a href="/#services" onclick="closeMenu()" data-zh>服務</a>
+  <a href="/blog" onclick="closeMenu()" data-en>Blog</a>
+  <a href="/blog" onclick="closeMenu()" data-zh>文章</a>
+  <a href="/#trusted" onclick="closeMenu()" data-en>Track Record</a>
+  <a href="/#trusted" onclick="closeMenu()" data-zh>合作案例</a>
+  <a href="/#contact" onclick="closeMenu()" data-en>Contact</a>
+  <a href="/#contact" onclick="closeMenu()" data-zh>聯絡</a>
+  <div class="ml">
+    <button class="mlb on" onclick="setLang('en')">EN</button>
+    <button class="mlb" onclick="setLang('zh')">中文</button>
+  </div>
+</div>
+
+<div class="article-wrap">
+  <header class="article-header">
+    <a href="/blog" class="article-back" data-en>← Back to Blog</a>
+    <a href="/blog" class="article-back" data-zh>← 返回文章列表</a>
+
+    <p class="article-tag">AI Agent</p>
+
+    <h1 class="article-title" data-en>Understanding AI Agents: Your Enterprise AI Partner</h1>
+    <h1 class="article-title" data-zh>認識 AI Agent：像智慧助理一樣的人工智慧夥伴</h1>
+
+    <div class="article-meta">
+      <div class="article-author-avatar">4T</div>
+      <div class="article-author-info">
+        <span class="article-author-name">4inTech Editorial</span>
+        <span class="article-date" data-en>May 10, 2026 &nbsp;·&nbsp; 5 min read</span>
+        <span class="article-date" data-zh>2026年5月10日 &nbsp;·&nbsp; 閱讀時間 5 分鐘</span>
+      </div>
+    </div>
+  </header>
+
+  <article class="article-body">
+
+    <p data-en>AI Agents are intelligent systems capable of understanding tasks, using tools, and autonomously executing workflows to improve productivity, knowledge integration, and enterprise operations.</p>
+    <p data-zh>AI Agent 是能夠理解任務、調用工具、自主執行流程的人工智慧系統，可協助企業提升效率、整合知識與優化決策流程。</p>
+
+    <h2 data-en>What Is an AI Agent?</h2>
+    <h2 data-zh>什麼是 AI Agent？</h2>
+
+    <p data-en>Unlike traditional AI models that respond to single prompts, AI Agents can plan multi-step tasks, call external tools, access databases, and adapt their behavior based on feedback — all autonomously.</p>
+    <p data-zh>與傳統 AI 模型只回應單一指令不同，AI Agent 能夠規劃多步驟任務、調用外部工具、存取資料庫，並根據回饋自動調整行為——全程自主運行。</p>
+
+    <blockquote data-en>"An AI Agent is not just a chatbot — it is a digital colleague that thinks, plans, and acts."</blockquote>
+    <blockquote data-zh>「AI Agent 不只是聊天機器人——它是能夠思考、規劃與執行的數位同事。」</blockquote>
+
+    <h2 data-en>How AI Agents Benefit Enterprises</h2>
+    <h2 data-zh>AI Agent 如何為企業帶來價值</h2>
+
+    <p data-en>For enterprise teams, AI Agents unlock new levels of operational efficiency:</p>
+    <p data-zh>對企業團隊而言，AI Agent 能解鎖全新的營運效率：</p>
+
+    <ul data-en>
+      <li><strong>Workflow Automation</strong> — handle repetitive processes end-to-end without human intervention</li>
+      <li><strong>Knowledge Integration</strong> — connect to internal documents, databases, and APIs in real time</li>
+      <li><strong>Decision Support</strong> — surface insights and recommendations at the right moment</li>
+      <li><strong>Cross-functional Collaboration</strong> — coordinate tasks across departments seamlessly</li>
+    </ul>
+    <ul data-zh>
+      <li><strong>工作流程自動化</strong>——端對端處理重複性流程，無需人工介入</li>
+      <li><strong>知識整合</strong>——即時連接內部文件、資料庫與 API</li>
+      <li><strong>決策支援</strong>——在正確時機提供洞察與建議</li>
+      <li><strong>跨部門協作</strong>——無縫協調跨部門任務</li>
+    </ul>
+
+    <h2 data-en>4inTech's Approach to AI Agent Integration</h2>
+    <h2 data-zh>4inTech 的 AI Agent 導入方法</h2>
+
+    <p data-en>At 4inTech, we believe AI Agents should be designed around your business processes — not the other way around. Our methodology starts with mapping your operational workflows, identifying high-value automation opportunities, and building agents that integrate with your existing systems and data governance frameworks.</p>
+    <p data-zh>在 4inTech，我們認為 AI Agent 應該圍繞您的業務流程設計，而非反過來。我們的方法從梳理您的運營工作流程開始，識別高價值的自動化機會，並建構能與您現有系統和數據治理框架整合的 Agent。</p>
+
+  </article>
+
+  <div class="article-footer">
+    <span class="article-footer-tag">AI Agent &nbsp;·&nbsp; Enterprise AI</span>
+    <a href="/blog" class="article-back-btn" data-en>← All Articles</a>
+    <a href="/blog" class="article-back-btn" data-zh>← 所有文章</a>
+  </div>
+</div>
+
+<footer>
+  <span>© 2026 4inTech. All rights reserved.</span>
+</footer>
+
+<script>
+
+function setLang(l){
+  document.body.classList.toggle('zh',l==='zh');
+  document.querySelectorAll('.lb').forEach((b,i)=>b.classList.toggle('on',(i===0&&l==='en')||(i===1&&l==='zh')));
+  document.querySelectorAll('.mlb').forEach((b,i)=>b.classList.toggle('on',(i===0&&l==='en')||(i===1&&l==='zh')));
+  localStorage.setItem('4intech-lang',l);
+}
+const sl=localStorage.getItem('4intech-lang');
+if(sl==='zh')setLang('zh');
+function toggleMenu(){document.getElementById('mm').classList.toggle('open')}
+function closeMenu(){document.getElementById('mm').classList.remove('open')}
+
+</script>
+</body>
+</html>

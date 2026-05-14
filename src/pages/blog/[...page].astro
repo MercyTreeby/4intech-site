@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths({ paginate }: { paginate: Function }) {
+  const posts = (await getCollection('blog')).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+  );
+  return paginate(posts, { pageSize: 10 });
+}
+
+const { page } = Astro.props;
+
+function formatDateEn(date: Date) {
+  return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+}
+function formatDateZh(date: Date) {
+  return `${date.getFullYear()}年${date.getMonth()+1}月${date.getDate()}日`;
+}
+
+const pageTitle = page.currentPage === 1
+  ? 'Blog — 4inTech'
+  : `Blog — Page ${page.currentPage} — 4inTech`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description="Insights and methodology from 4inTech on enterprise AI transformation."
+  activeNav="blog"
+>
+  <Fragment slot="head">
+    <style>
+      .wrap { max-width: 760px; margin: 0 auto; padding: 0 clamp(1.5rem,5vw,2.5rem); }
+      .blog-header { padding: 7rem 0 3rem; border-bottom: 1px solid var(--border); }
+      .blog-header-eyebrow { font-size: .67rem; font-weight: 500; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+      .blog-header h1 { font-family: var(--serif); font-size: clamp(2.5rem,5vw,4rem); font-weight: 300; color: var(--text); line-height: 1.05; }
+      .post-list { padding: 0; }
+      .post-card { border-bottom: 1px solid var(--border); }
+      .post-card-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 2rem 0; text-decoration: none; color: inherit; transition: opacity .2s; }
+      .post-card-inner:hover { opacity: .7; }
+      .post-card-text { flex: 1; min-width: 0; }
+      .post-meta { display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+      .post-tag { font-size: .67rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+      .post-dot { color: var(--dim); font-size: .75rem; }
+      .post-date { font-size: .75rem; color: var(--dim); }
+      .post-title { font-family: var(--serif); font-size: clamp(1.25rem,2.5vw,1.65rem); font-weight: 400; color: var(--text); line-height: 1.25; margin-bottom: .625rem; }
+      .post-summary { font-size: .85rem; font-weight: 300; color: var(--muted); line-height: 1.75; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+      /* ─── PAGINATION ─── */
+      .pagination { display: flex; align-items: center; justify-content: space-between; padding: 2.5rem 0 4rem; gap: 1rem; }
+      .pagination-info { font-size: .75rem; color: var(--dim); }
+      .pagination-links { display: flex; align-items: center; gap: .75rem; }
+      .pagination-btn { display: inline-flex; align-items: center; gap: .35rem; font-size: .72rem; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--text); text-decoration: none; padding: .55rem 1.1rem; border: 1px solid var(--border2); border-radius: 100px; transition: all .2s; }
+      .pagination-btn:hover { background: var(--text); color: #fff; border-color: var(--text); }
+      .pagination-btn.disabled { opacity: .3; pointer-events: none; }
+
+      footer { background: #111; padding: .875rem clamp(1.5rem,5vw,5rem); text-align: center; }
+      footer span { font-size: .75rem; color: rgba(255,255,255,.35); }
+      @media(max-width: 480px) {
+        .post-card-inner { gap: 1rem; }
+        .pagination { flex-direction: column; align-items: flex-start; }
+      }
+    </style>
+  </Fragment>
+
+  <div class="wrap">
+    <header class="blog-header">
+      <p class="blog-header-eyebrow" data-en>Insights &amp; Methodology</p>
+      <p class="blog-header-eyebrow" data-zh>洞察與方法論</p>
+      <h1 data-en>Blog</h1>
+      <h1 data-zh>文章</h1>
+    </header>
+
+    <main class="post-list">
+      {page.data.map(post => (
+        <article class="post-card">
+          <a href={`/blog/${post.slug}`} class="post-card-inner">
+            <div class="post-card-text">
+              <div class="post-meta">
+                <span class="post-tag" data-en>{post.data.tag}</span>
+                <span class="post-tag" data-zh>{post.data.tagZh || post.data.tag}</span>
+                <span class="post-dot">·</span>
+                <span class="post-date" data-en>{formatDateEn(post.data.date)}</span>
+                <span class="post-date" data-zh>{formatDateZh(post.data.date)}</span>
+              </div>
+              <h2 class="post-title" data-en>{post.data.title}</h2>
+              {post.data.titleZh && <h2 class="post-title" data-zh>{post.data.titleZh}</h2>}
+              <p class="post-summary" data-en>{post.data.description}</p>
+              {post.data.descriptionZh && <p class="post-summary" data-zh>{post.data.descriptionZh}</p>}
+            </div>
+          </a>
+        </article>
+      ))}
+    </main>
+
+    <nav class="pagination" aria-label="pagination">
+      <span class="pagination-info" data-en>Page {page.currentPage} of {page.lastPage}</span>
+      <span class="pagination-info" data-zh>第 {page.currentPage} 頁，共 {page.lastPage} 頁</span>
+      <div class="pagination-links">
+        {page.url.prev
+          ? <a href={page.url.prev} class="pagination-btn" data-en>← Prev</a>
+          : <span class="pagination-btn disabled" data-en>← Prev</span>
+        }
+        {page.url.prev
+          ? <a href={page.url.prev} class="pagination-btn" data-zh>← 上一頁</a>
+          : <span class="pagination-btn disabled" data-zh>← 上一頁</span>
+        }
+        {page.url.next
+          ? <a href={page.url.next} class="pagination-btn" data-en>Next →</a>
+          : <span class="pagination-btn disabled" data-en>Next →</span>
+        }
+        {page.url.next
+          ? <a href={page.url.next} class="pagination-btn" data-zh>下一頁 →</a>
+          : <span class="pagination-btn disabled" data-zh>下一頁 →</span>
+        }
+      </div>
+    </nav>
+  </div>
+
+  <footer>
+    <span>© 2026 4inTech. All rights reserved.</span>
+  </footer>
+</BaseLayout>

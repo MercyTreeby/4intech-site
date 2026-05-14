@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /about-me/
+
+Sitemap: https://www.4in-tech.com/sitemap-index.xml

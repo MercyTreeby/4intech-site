@@ -1,0 +1,57 @@
+---
+export interface Props {
+  activeNav?: string;
+}
+const { activeNav = '' } = Astro.props;
+---
+
+<nav>
+  <a href="/" class="nav-logo">4inTech</a>
+  <div class="nav-r">
+    <ul class="nav-links">
+      <li>
+        <a href="/#about" data-en class={activeNav === 'about' ? 'nav-active' : ''}>About</a>
+        <a href="/#about" data-zh class={activeNav === 'about' ? 'nav-active' : ''}>關於我們</a>
+      </li>
+      <li>
+        <a href="/#services" data-en class={activeNav === 'services' ? 'nav-active' : ''}>Services</a>
+        <a href="/#services" data-zh class={activeNav === 'services' ? 'nav-active' : ''}>服務</a>
+      </li>
+      <li>
+        <a href="/blog" data-en class={activeNav === 'blog' ? 'nav-active' : ''}>Blog</a>
+        <a href="/blog" data-zh class={activeNav === 'blog' ? 'nav-active' : ''}>文章</a>
+      </li>
+      <li>
+        <a href="/#trusted" data-en class={activeNav === 'trusted' ? 'nav-active' : ''}>Track Record</a>
+        <a href="/#trusted" data-zh class={activeNav === 'trusted' ? 'nav-active' : ''}>合作案例</a>
+      </li>
+      <li>
+        <a href="/#contact" data-en class={activeNav === 'contact' ? 'nav-active' : ''}>Contact</a>
+        <a href="/#contact" data-zh class={activeNav === 'contact' ? 'nav-active' : ''}>聯絡</a>
+      </li>
+    </ul>
+    <div class="lt">
+      <button class="lb on" onclick="setLang('en')">EN</button>
+      <button class="lb" onclick="setLang('zh')">中文</button>
+    </div>
+    <button class="hbg" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mm" id="mm">
+  <a href="/#about" onclick="closeMenu()" data-en>About</a>
+  <a href="/#about" onclick="closeMenu()" data-zh>關於我們</a>
+  <a href="/#services" onclick="closeMenu()" data-en>Services</a>
+  <a href="/#services" onclick="closeMenu()" data-zh>服務</a>
+  <a href="/blog" onclick="closeMenu()" data-en>Blog</a>
+  <a href="/blog" onclick="closeMenu()" data-zh>文章</a>
+  <a href="/#trusted" onclick="closeMenu()" data-en>Track Record</a>
+  <a href="/#trusted" onclick="closeMenu()" data-zh>合作案例</a>
+  <a href="/#contact" onclick="closeMenu()" data-en>Contact</a>
+  <a href="/#contact" onclick="closeMenu()" data-zh>聯絡</a>
+  <div class="ml">
+    <button class="mlb on" onclick="setLang('en')">EN</button>
+    <button class="mlb" onclick="setLang('zh')">中文</button>
+  </div>
+</div>
