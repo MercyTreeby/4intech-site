@@ -50,7 +50,7 @@ const {
 
     /* ─── NAV ─── */
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(1.5rem,5vw,5rem); background: rgba(255,255,255,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-    .nav-logo { font-size: .78rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: var(--text); }
+    .nav-logo { font-size: .78rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: var(--text);;display:inline-flex;align-items:center}.nav-logo img{height:28px;width:auto;display:block}
     .nav-r { display: flex; align-items: center; gap: 2rem; }
     .nav-links { display: flex; gap: 1.75rem; list-style: none; }
     .nav-links a { font-size: .7rem; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .2s; }
@@ -101,7 +101,7 @@ const {
 </head>
 <body>
 <nav>
-  <a href="/" class="nav-logo">4inTech</a>
+  <a href="/" class="nav-logo" aria-label="4inTech"><img src="/images/logo.svg" alt="4inTech" width="115" height="28"/></a>
   <div class="nav-r">
     <ul class="nav-links">
       <li><a href="/#about" data-en class={activeNav==='about'?'nav-active':''}>About</a><a href="/#about" data-zh class={activeNav==='about'?'nav-active':''}>關於我們</a></li>
